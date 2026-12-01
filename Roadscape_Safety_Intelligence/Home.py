@@ -76,7 +76,7 @@ with c1:
     fig.update_traces(textposition="outside", hovertemplate="Year %{x}<br>%{y:,} accidents<extra></extra>")
     fig.update_xaxes(dtick=1)
     fig.update_layout(height=CHART_H, margin=dict(t=40, b=20), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c2:
     sev = df["accident_severity"].value_counts().reindex(SEVERITY_ORDER).reset_index()
@@ -87,7 +87,7 @@ with c2:
     fig.update_traces(textinfo="percent+label", hovertemplate="%{label}: %{value:,} (%{percent})<extra></extra>")
     fig.update_layout(height=CHART_H, margin=dict(t=40, b=20), legend_title_text="Severity",
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 ov_insights = generate_overview_insights(df)
 st.markdown(f'<div class="rs-insight-box">📌 {ov_insights[0]}</div>', unsafe_allow_html=True)
@@ -107,7 +107,7 @@ with c3:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=40, b=20),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c4:
     city_acc = df.groupby("city").size().sort_values(ascending=False).head(10).reset_index(name="Accidents")
@@ -118,7 +118,7 @@ with c4:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=40, b=20),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 top_state = df["state"].value_counts().idxmax()
 top_city = df["city"].value_counts().idxmax()
@@ -143,7 +143,7 @@ with c5:
                  title="Avg. Casualties by Traffic Density", labels={"casualties": "Avg. Casualties"})
     fig.update_traces(textposition="outside", hovertemplate="%{x}<br>%{y:.2f} avg casualties<extra></extra>")
     fig.update_layout(height=CHART_H, margin=dict(t=40, b=20), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c6:
     w = df.groupby("weather").size().sort_values(ascending=False).reset_index(name="Accidents")
@@ -153,7 +153,7 @@ with c6:
     fig.update_traces(textinfo="percent+label", hovertemplate="%{label}: %{value:,} (%{percent})<extra></extra>")
     fig.update_layout(height=CHART_H, margin=dict(t=40, b=20), showlegend=False,
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 top_weather = df["weather"].value_counts().idxmax()
 signal_absent_share = (df["traffic_signal_label"] == "Absent").mean() * 100
@@ -181,7 +181,7 @@ with c7:
                        annotation_text=f"Peak: {peak_hour}:00", annotation_position="top")
     fig.update_xaxes(dtick=1)
     fig.update_layout(height=CHART_H, margin=dict(t=40, b=20), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c8:
     period = df.groupby("time_period").size().reindex(PERIOD_ORDER).reset_index(name="Accidents")
@@ -192,7 +192,7 @@ with c8:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, showlegend=False, margin=dict(t=40, b=20),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 top_period = df.groupby("time_period").size().reindex(PERIOD_ORDER).idxmax()
 peak_hour_txt = f"{peak_hour}:00–{peak_hour + 1}:00" if peak_hour is not None else "an undetermined hour"
@@ -209,18 +209,18 @@ section_title("Interactive Accident Map", "Marker size = vehicles involved · co
               eyebrow="HOTSPOTS")
 
 map_sample = df.sample(min(len(df), 4000), random_state=42) if len(df) > 4000 else df
-fig = px.scatter_mapbox(
+fig = px.scatter_map(
     map_sample, lat="latitude", lon="longitude",
     color="accident_severity", size="vehicles_involved",
     color_discrete_map=SEVERITY_COLORS,
     hover_data={"city": True, "state": True, "cause": True, "casualties": True,
                 "weather": True, "latitude": False, "longitude": False},
-    zoom=3.6, height=500, mapbox_style="carto-darkmatter",
+    zoom=3.6, height=500, map_style="carto-darkmatter",
     center={"lat": 22.5, "lon": 79.5},
 )
 fig.update_layout(margin=dict(t=10, b=0, l=0, r=0), legend_title_text="Severity",
                    paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # =============================================================================
 # EXECUTIVE SUMMARY (one compact block instead of three separate ones)
