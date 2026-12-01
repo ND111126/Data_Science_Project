@@ -456,7 +456,7 @@ def render_filters(df_raw: pd.DataFrame) -> pd.DataFrame:
         st.multiselect("⚠️ Severity", SEVERITY_ORDER, default=SEVERITY_ORDER, key="f_severity")
 
         st.write("")
-        if st.button("↺ Reset filters", use_container_width=True):
+        if st.button("↺ Reset filters", width="stretch"):
             for k in FILTER_KEYS:
                 if k in st.session_state:
                     del st.session_state[k]
@@ -723,7 +723,7 @@ def download_csv_button(df: pd.DataFrame, filename="roadscape_filtered_data.csv"
     st.download_button(
         "⬇️ Download filtered data as CSV",
         df.drop(columns=["time_str"], errors="ignore").to_csv(index=False).encode("utf-8"),
-        file_name=filename, mime="text/csv", use_container_width=False,
+        file_name=filename, mime="text/csv", width="content",
     )
 
 
@@ -743,7 +743,7 @@ def render_data_table(df: pd.DataFrame, height: int = 360):
     with dcol:
         download_csv_button(df)
 
-    st.dataframe(table_df, use_container_width=True, height=height)
+    st.dataframe(table_df, width="stretch", height=height)
 
 
 def compute_risk_table(df: pd.DataFrame) -> pd.DataFrame:

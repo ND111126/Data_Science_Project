@@ -29,18 +29,18 @@ if df.empty:
 # ----------------------------------------------------------------------------
 section_title("Accident Hotspot Map", "Marker size = vehicles involved · color = severity")
 map_sample = df.sample(min(len(df), 4000), random_state=42) if len(df) > 4000 else df
-fig = px.scatter_mapbox(
+fig = px.scatter_map(
     map_sample, lat="latitude", lon="longitude",
     color="accident_severity", size="vehicles_involved",
     color_discrete_map=SEVERITY_COLORS,
     hover_data={"city": True, "state": True, "cause": True, "casualties": True,
                 "latitude": False, "longitude": False},
-    zoom=3.6, height=520, mapbox_style="carto-darkmatter",
+    zoom=3.6, height=520, map_style="carto-darkmatter",
     center={"lat": 22.5, "lon": 79.5},
 )
 fig.update_layout(margin=dict(t=10, b=0, l=0, r=0), legend_title_text="Severity",
                    paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 c1, c2 = st.columns(2, gap="large")
 with c1:
@@ -52,7 +52,7 @@ with c1:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c2:
     section_title("Urban vs Rural vs Highway", "Based on road_type — the closest available proxy for an urban/rural split")
@@ -62,7 +62,7 @@ with c2:
     fig.update_traces(textinfo="percent+label")
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), showlegend=False,
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 c3, c4 = st.columns(2, gap="large")
 with c3:
@@ -74,7 +74,7 @@ with c3:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c4:
     section_title("Average Casualties per Accident by State")
@@ -87,7 +87,7 @@ with c4:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 section_title("City × Severity Breakdown (Top 10 Cities)")
 top_cities = df.groupby("city").size().sort_values(ascending=False).head(10).index
@@ -97,7 +97,7 @@ fig = px.bar(cs, x="city", y="Accidents", color="accident_severity", barmode="st
              category_orders={"city": list(top_cities)})
 fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), legend_title_text="Severity",
                    paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.markdown(
     '<div class="rs-note-box">ℹ️ The dataset records accidents at <b>city + state</b> level with '

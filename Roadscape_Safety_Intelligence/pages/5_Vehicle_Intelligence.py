@@ -50,7 +50,7 @@ with c1:
                  labels={"vehicles_involved": "Vehicles Involved", "count": "Accidents"})
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c2:
     section_title("Vehicles Involved vs. Avg. Casualties")
@@ -59,7 +59,7 @@ with c2:
                   color_discrete_sequence=["#3B9CFF"], template=PLOTLY_TEMPLATE,
                   labels={"casualties": "Avg. Casualties"})
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 c3, c4 = st.columns(2, gap="large")
 with c3:
@@ -69,7 +69,7 @@ with c3:
                  category_orders={"accident_severity": ["minor", "major", "fatal"]})
     fig.update_layout(height=CHART_H, showlegend=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c4:
     section_title("Top States by Total Vehicles Involved")
@@ -81,7 +81,7 @@ with c4:
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 section_title("Vehicles Involved by Accident Cause")
 vcause = df.groupby("cause")["vehicles_involved"].mean().sort_values(ascending=False).reset_index()
@@ -91,7 +91,7 @@ fig = px.bar(vcause, x="cause", y="vehicles_involved", text=vcause["vehicles_inv
 fig.update_traces(textposition="outside")
 fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                    paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.write("")
 render_insight_recommendation_panels(

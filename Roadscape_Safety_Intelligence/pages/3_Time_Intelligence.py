@@ -38,7 +38,7 @@ with c1:
                   annotation_text=f"Peak: {peak_hour}:00", annotation_position="top")
     fig.update_xaxes(dtick=1)
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c2:
     section_title("Weekend vs. Weekday")
@@ -49,7 +49,7 @@ with c2:
     fig.update_traces(textinfo="percent+label")
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), showlegend=False,
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 c3, c4 = st.columns(2, gap="large")
 with c3:
@@ -60,7 +60,7 @@ with c3:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c4:
     section_title("Monthly (Seasonal) Pattern")
@@ -69,7 +69,7 @@ with c4:
                  color_continuous_scale="Reds", template=PLOTLY_TEMPLATE)
     fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                        xaxis_tickangle=-35, paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 section_title("Accidents by Time Period")
 period = df.groupby("time_period").size().reindex(PERIOD_ORDER).reset_index(name="Accidents")
@@ -80,7 +80,7 @@ fig = px.bar(period, x="time_period", y="Accidents", text="Accidents",
 fig.update_traces(textposition="outside")
 fig.update_layout(height=CHART_H, showlegend=False, margin=dict(t=10, b=10),
                    paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 section_title("Hour × Day-of-Week Heatmap")
 heat = (
@@ -94,7 +94,7 @@ heat = (
 fig = px.imshow(heat, color_continuous_scale="Reds", aspect="auto", template=PLOTLY_TEMPLATE,
                  labels=dict(x="Hour of Day", y="Day of Week", color="Accidents"))
 fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 is_partial = df[df["year"] == df["year"].max()]["date"].dt.dayofyear.max() < 350
 if is_partial:

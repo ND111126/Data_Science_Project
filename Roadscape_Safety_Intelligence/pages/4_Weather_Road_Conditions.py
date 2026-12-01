@@ -36,7 +36,7 @@ with c1:
     fig.update_traces(textinfo="percent+label")
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), showlegend=False,
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     most_dangerous_weather = w.iloc[0]["weather"]
 
 with c2:
@@ -47,7 +47,7 @@ with c2:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 c3, c4 = st.columns(2, gap="large")
 with c3:
@@ -60,7 +60,7 @@ with c3:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, showlegend=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c4:
     section_title("Visibility Condition", "Used here as the lighting/visibility proxy — the dataset doesn't include a separate 'light condition' field")
@@ -70,7 +70,7 @@ with c4:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 section_title("Traffic Signal Presence (Junction Control proxy) vs. Severity")
 ts = df.groupby(["traffic_signal_label", "accident_severity"], observed=True).size().reset_index(name="Accidents")
@@ -78,7 +78,7 @@ fig = px.bar(ts, x="traffic_signal_label", y="Accidents", color="accident_severi
              color_discrete_map=SEVERITY_COLORS, template=PLOTLY_TEMPLATE,
              labels={"traffic_signal_label": "Traffic Signal"})
 fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 c5, c6 = st.columns(2, gap="large")
 with c5:
@@ -88,7 +88,7 @@ with c5:
     fig = px.imshow(cross.round(1), text_auto=True, color_continuous_scale="Reds",
                      template=PLOTLY_TEMPLATE, labels=dict(x="Severity", y="Weather", color="%"))
     fig.update_layout(height=CHART_H, margin=dict(t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 with c6:
     section_title("Traffic Density — Avg. Casualties")
@@ -99,7 +99,7 @@ with c6:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=CHART_H, coloraxis_showscale=False, margin=dict(t=10, b=10),
                        paper_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.markdown(
     f'<div class="rs-insight-box">🌧️ <b>{most_dangerous_weather.title()}</b> weather is associated with '

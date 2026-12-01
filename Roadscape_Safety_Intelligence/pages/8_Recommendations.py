@@ -48,7 +48,7 @@ if not risk_df.empty:
     styled = risk_df[display_cols].style.apply(highlight_risk, axis=1).format(
         {"Avg_Casualties": "{:.2f}", "Composite_Risk_Score": "{:.2f}"}
     )
-    st.dataframe(styled, use_container_width=True, height=290)
+    st.dataframe(styled, width="stretch", height=290)
 else:
     st.info("Not enough state-level data in the current filter selection to compute a risk score.")
 
