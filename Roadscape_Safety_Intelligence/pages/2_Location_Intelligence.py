@@ -66,7 +66,7 @@ with c2:
 
 c3, c4 = st.columns(2, gap="large")
 with c3:
-    section_title("Top 10 Accident-Prone Cities", "This dataset records city-level, not district-level, geography")
+    section_title("Top Accident-Prone Cities", "This dataset records city-level, not district-level, geography")
     city_acc = df.groupby("city").size().sort_values(ascending=False).head(10).reset_index(name="Accidents")
     fig = px.bar(city_acc, x="Accidents", y="city", orientation="h", text="Accidents",
                  color="Accidents", color_continuous_scale="Blues", template=PLOTLY_TEMPLATE)
@@ -89,7 +89,7 @@ with c4:
                        paper_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig, width="stretch")
 
-section_title("City × Severity Breakdown (Top 10 Cities)")
+section_title("City × Severity Breakdown (Top Cities)")
 top_cities = df.groupby("city").size().sort_values(ascending=False).head(10).index
 cs = df[df["city"].isin(top_cities)].groupby(["city", "accident_severity"], observed=True).size().reset_index(name="Accidents")
 fig = px.bar(cs, x="city", y="Accidents", color="accident_severity", barmode="stack",

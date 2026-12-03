@@ -102,7 +102,7 @@ with c3:
     state_acc = df.groupby("state").size().sort_values(ascending=False).head(10).reset_index(name="Accidents")
     fig = px.bar(state_acc, x="Accidents", y="state", orientation="h", text="Accidents",
                  color="Accidents", color_continuous_scale=SCALE_A, template=PLOTLY_TEMPLATE,
-                 title="Top 10 States by Accident Count")
+                 title="Top States by Accident Count")
     fig.update_traces(textposition="outside", hovertemplate="%{y}<br>%{x:,} accidents<extra></extra>")
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=40, b=20),
@@ -113,7 +113,7 @@ with c4:
     city_acc = df.groupby("city").size().sort_values(ascending=False).head(10).reset_index(name="Accidents")
     fig = px.bar(city_acc, x="Accidents", y="city", orientation="h", text="Accidents",
                  color="Accidents", color_continuous_scale=SCALE_B, template=PLOTLY_TEMPLATE,
-                 title="Top 10 Cities by Accident Count")
+                 title="Top Cities by Accident Count")
     fig.update_traces(textposition="outside", hovertemplate="%{y}<br>%{x:,} accidents<extra></extra>")
     fig.update_layout(height=CHART_H, yaxis=dict(categoryorder="total ascending"),
                        coloraxis_showscale=False, margin=dict(t=40, b=20),
